@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brumio Labs – programvare for steder der folk møtes</title>
+<meta name="description" content="Brumio Labs lager programvare for steder der folk møtes: brumio for billetter og MemberKey for medlemskap og døradgang.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Inter+Tight:wght@500;600;700&amp;family=Geist+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0;background:#F6F5F1}
+h1,h2,h3{font-family:'Inter Tight',Inter,sans-serif}
+a{color:#111114}a:hover{color:#C23E24}
+@media (max-width:760px){.hide-sm{display:none}}
+.mk-btn{animation:mk-btn 4.8s ease-in-out infinite}
+@keyframes mk-btn{0%{transform:scale(1);background:#111114;box-shadow:0 0 0 10px #CFE6D8,0 0 0 10px rgba(47,138,85,.45)}22%{box-shadow:0 0 0 10px #CFE6D8,0 0 0 26px rgba(47,138,85,0)}30%{transform:scale(1);background:#111114}34%{transform:scale(.9);background:#111114}40%{transform:scale(1);background:#2F8A55}78%{background:#2F8A55}86%,100%{transform:scale(1);background:#111114;box-shadow:0 0 0 10px #CFE6D8,0 0 0 10px rgba(47,138,85,0)}}
+.mk-shackle{transform-box:fill-box;animation:mk-shackle 4.8s ease-in-out infinite}
+@keyframes mk-shackle{0%,36%{transform:translateY(0)}42%,78%{transform:translateY(-2.5px)}86%,100%{transform:translateY(0)}}
+.mk-dot{animation:mk-dot 1.6s ease-in-out infinite}
+@keyframes mk-dot{50%{opacity:.35;transform:scale(.7)}}
+.mk-t1{animation:mk-t1 4.8s ease-in-out infinite}
+@keyframes mk-t1{0%,36%{opacity:1}40%,78%{opacity:0}84%,100%{opacity:1}}
+.mk-t2{opacity:0;animation:mk-t2 4.8s ease-in-out infinite}
+@keyframes mk-t2{0%,36%{opacity:0}40%,78%{opacity:1}84%,100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.mk-btn,.mk-shackle,.mk-dot,.mk-t1,.mk-t2{animation:none}}
+</style>
+</head>
+<body>
+<div style="font-family: Inter, system-ui, sans-serif; color: #111114; background: #F6F5F1; width: 100%; -webkit-font-smoothing: antialiased">
+<!-- NAV -->
+<header style="max-width: 1240px; margin: 0 auto; padding: 22px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px">
+<a href="#top" style="text-decoration: none; display: flex; align-items: center; gap: 8px">
+<span style="width: 22px; height: 22px; border-radius: 6px; background: #111114; display: flex; align-items: center; justify-content: center"><span style="width: 8px; height: 8px; border-radius: 50%; background: #D9472B"></span></span>
+<span style="font-weight: 600; font-size: 18px; letter-spacing: -0.03em">brumio <span style="color: #6B6B73; font-weight: 400">labs</span></span>
+</a>
+<nav aria-label="Hovedmeny" style="display: flex; align-items: center; gap: 4px; font-size: 14px">
+<a href="#arbeid" style="text-decoration: none; color: #55555E; padding: 10px 12px">Arbeid</a>
+<a href="#om" style="text-decoration: none; color: #55555E; padding: 10px 12px">Om oss</a>
+<a href="#kontakt" style="text-decoration: none; font-weight: 500; background: #111114; color: #FFFFFF; padding: 11px 20px; border-radius: 999px; margin-left: 6px">Ta kontakt</a>
+</nav>
+</header>
+<!-- HERO -->
+<section id="top" style="max-width: 1240px; margin: 0 auto; padding: 56px 24px 80px; display: flex; flex-wrap: wrap; align-items: center; gap: 56px">
+<div style="flex: 1 1 460px; display: flex; flex-direction: column; gap: 28px">
+<span style="align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 500; background: #FFFFFF; border: 1px solid #E7E4DC; border-radius: 999px; padding: 7px 14px"><span style="width: 7px; height: 7px; border-radius: 50%; background: #2F8A55"></span>To produkter lansert i 2026</span>
+<h1 style="margin: 0; font-weight: 600; font-size: clamp(44px, 5.8vw, 80px); line-height: 1.0; letter-spacing: -0.045em">Programvare for steder der folk møtes.</h1>
+<p style="margin: 0; font-size: 19px; line-height: 1.55; color: #4F4F56; max-width: 500px">Brumio AS er et lite produktselskap. Vi bygger egne verktøy for billetter og medlemskap – laget sammen med stedene som bruker dem. Flere er på vei.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 10px">
+<a href="#arbeid" style="text-decoration: none; font-size: 16px; font-weight: 500; background: #111114; color: #FFFFFF; padding: 15px 26px; border-radius: 999px">Se produktene</a>
+<a href="#kontakt" style="text-decoration: none; font-size: 16px; font-weight: 500; background: #FFFFFF; color: #111114; border: 1px solid #DEDBD2; padding: 14px 25px; border-radius: 999px">Ta kontakt</a>
+</div>
+</div>
+<!-- Særeget element: app og billett -->
+<div aria-label="MemberKey-appen som åpner døra, og en billett i Brumio-appen" role="img" style="flex: 1 1 460px; position: relative; height: 560px; background: #CFE6D8; border-radius: 36px; overflow: hidden">
+<!-- MemberKey-app (bak) -->
+<div aria-hidden="true" style="position: absolute; top: 64px; left: 50%; margin-left: -230px; width: 210px; height: 400px; border-radius: 38px; background: #1C1D21; padding: 8px; box-sizing: border-box; box-shadow: 0 30px 60px rgba(20, 50, 35, 0.35); transform: rotate(-9deg)">
+<div style="background: #FFFFFF; border-radius: 30px; height: 100%; display: flex; flex-direction: column; overflow: hidden">
+<div style="padding: 26px 16px 10px; display: flex; justify-content: space-between; align-items: center"><span style="font-weight: 600; font-size: 14px; letter-spacing: -0.02em">MemberKey</span><span style="width: 22px; height: 22px; border-radius: 50%; background: #ECEAE4"></span></div>
+<div style="margin: 0 12px; background: #F6F5F1; border-radius: 14px; padding: 10px 12px; display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 10px; color: #4F4F56">Inngang · Verkstedet</span>
+<span style="display: inline-flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 600; color: #24603C"><span style="width: 6px; height: 6px; border-radius: 50%; background: #2F8A55" class="mk-dot"></span>Medlemskap aktivt</span>
+</div>
+<div style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px">
+<span class="mk-btn" style="width: 92px; height: 92px; border-radius: 50%; background: #111114; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 0 10px #CFE6D8"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path class="mk-shackle" d="M8 11V7a4 4 0 0 1 7.5-2"/></svg></span>
+<span style="display: grid; font-weight: 600; font-size: 13px; text-align: center"><span class="mk-t1" style="grid-area: 1 / 1">Trykk for å åpne</span><span class="mk-t2" style="grid-area: 1 / 1; color: #24603C">Døra er åpen</span></span>
+</div>
+</div>
+</div>
+<!-- Brumio-app med billett (foran) -->
+<div aria-hidden="true" style="position: absolute; top: 112px; left: 50%; margin-left: -10px; width: 210px; height: 400px; border-radius: 38px; background: #1C1D21; padding: 8px; box-sizing: border-box; box-shadow: 0 40px 70px rgba(20, 50, 35, 0.4); transform: rotate(7deg)">
+<div style="background: #FFFFFF; border-radius: 30px; height: 100%; display: flex; flex-direction: column; overflow: hidden">
+<div style="padding: 26px 16px 10px; display: flex; align-items: center; gap: 7px"><span style="width: 16px; height: 16px; border-radius: 5px; background: #111114; display: flex; align-items: center; justify-content: center"><span style="width: 6px; height: 6px; border-radius: 50%; background: #D9472B"></span></span><span style="font-weight: 600; font-size: 14px; letter-spacing: -0.03em">brumio</span></div>
+<div style="margin: 0 12px; background: #F7DCCB; border-radius: 16px; padding: 12px 14px">
+<div style="font-family: 'Inter Tight', sans-serif; font-weight: 700; font-size: 18px; letter-spacing: -0.03em">Julekonsert</div>
+<div style="font-size: 10px; color: #4F4F56; margin-top: 2px">Lør 12. des · 20:00 · Ordinær</div>
+</div>
+<div style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px">
+<svg width="110" height="110" viewBox="-1 -1 23 23" shape-rendering="crispEdges"><rect x="-1" y="-1" width="23" height="23" fill="#FFFFFF"/><path d="M0 0h7v1h-7zM8 0h2v1h-2zM11 0h1v1h-1zM14 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM11 1h1v1h-1zM14 1h1v1h-1zM20 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM14 2h1v1h-1zM16 2h3v1h-3zM20 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h1v1h-1zM8 3h2v1h-2zM12 3h1v1h-1zM14 3h1v1h-1zM16 3h3v1h-3zM20 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h1v1h-1zM8 4h1v1h-1zM10 4h1v1h-1zM14 4h1v1h-1zM16 4h3v1h-3zM20 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM8 5h2v1h-2zM11 5h1v1h-1zM14 5h1v1h-1zM20 5h1v1h-1zM0 6h7v1h-7zM8 6h3v1h-3zM12 6h1v1h-1zM14 6h7v1h-7zM8 7h1v1h-1zM10 7h2v1h-2zM0 8h2v1h-2zM5 8h3v1h-3zM9 8h5v1h-5zM15 8h2v1h-2zM20 8h1v1h-1zM2 9h1v1h-1zM7 9h4v1h-4zM12 9h1v1h-1zM14 9h1v1h-1zM0 10h1v1h-1zM2 10h2v1h-2zM6 10h1v1h-1zM9 10h2v1h-2zM12 10h1v1h-1zM14 10h2v1h-2zM18 10h1v1h-1zM2 11h1v1h-1zM5 11h3v1h-3zM9 11h2v1h-2zM12 11h5v1h-5zM19 11h1v1h-1zM0 12h3v1h-3zM5 12h4v1h-4zM11 12h4v1h-4zM17 12h1v1h-1zM20 12h1v1h-1zM9 13h3v1h-3zM14 13h1v1h-1zM17 13h3v1h-3zM0 14h7v1h-7zM8 14h2v1h-2zM11 14h3v1h-3zM15 14h2v1h-2zM18 14h1v1h-1zM0 15h1v1h-1zM6 15h1v1h-1zM8 15h1v1h-1zM11 15h2v1h-2zM15 15h3v1h-3zM20 15h1v1h-1zM0 16h1v1h-1zM2 16h3v1h-3zM6 16h1v1h-1zM9 16h1v1h-1zM14 16h1v1h-1zM17 16h2v1h-2zM0 17h1v1h-1zM2 17h3v1h-3zM6 17h1v1h-1zM8 17h1v1h-1zM11 17h1v1h-1zM13 17h1v1h-1zM16 17h5v1h-5zM0 18h1v1h-1zM2 18h3v1h-3zM6 18h1v1h-1zM8 18h1v1h-1zM12 18h1v1h-1zM15 18h1v1h-1zM18 18h3v1h-3zM0 19h1v1h-1zM6 19h1v1h-1zM11 19h1v1h-1zM13 19h2v1h-2zM16 19h2v1h-2zM19 19h2v1h-2zM0 20h7v1h-7zM9 20h1v1h-1zM11 20h2v1h-2zM14 20h1v1h-1zM17 20h1v1h-1zM19 20h1v1h-1z" fill="#111114"/></svg>
+<span style="font-family: 'Geist Mono', monospace; font-size: 10px; color: #4F4F56">Nº 000184 · Vis i døra</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- TALLBÅND -->
+<section aria-label="Nøkkeltall" style="max-width: 1240px; margin: 0 auto; padding: 0 24px 96px">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px">
+<div style="background: #FFFFFF; border-radius: 24px; padding: 28px"><div style="font-family: 'Inter Tight', sans-serif; font-weight: 600; font-size: 52px; letter-spacing: -0.05em; line-height: 1">100+</div><div style="font-size: 15px; color: #4F4F56; margin-top: 10px">brukere på MemberKey</div></div>
+<div style="background: #FFFFFF; border-radius: 24px; padding: 28px"><div style="font-family: 'Inter Tight', sans-serif; font-weight: 600; font-size: 52px; letter-spacing: -0.05em; line-height: 1">2</div><div style="font-size: 15px; color: #4F4F56; margin-top: 10px">produkter lansert i 2026</div></div>
+<div style="background: #FFFFFF; border-radius: 24px; padding: 28px"><div style="font-family: 'Inter Tight', sans-serif; font-weight: 600; font-size: 52px; letter-spacing: -0.05em; line-height: 1">0 kr</div><div style="font-size: 15px; color: #4F4F56; margin-top: 10px">holder vi av kundenes penger – alt går rett til dem</div></div>
+</div>
+</section>
+<!-- ARBEID -->
+<section id="arbeid" style="max-width: 1240px; margin: 0 auto; padding: 0 24px 96px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 12px">
+<h2 style="margin: 0; font-weight: 500; font-size: 15px; letter-spacing: -0.01em">Utvalgte produkter</h2>
+<span style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #6B6B73">02 PRODUKTER</span>
+</div>
+<!-- 01 brumio (stort) -->
+<article style="background: #FFFFFF; border-radius: 36px; overflow: hidden; display: flex; flex-wrap: wrap">
+<div style="flex: 1 1 380px; padding: 40px; display: flex; flex-direction: column; gap: 20px; box-sizing: border-box">
+<div style="display: flex; justify-content: space-between; font-family: 'Geist Mono', monospace; font-size: 12px; color: #6B6B73"><span>01</span><span>BILLETTER · 2026</span></div>
+<div style="display: flex; flex-direction: column; gap: 12px; margin-top: auto">
+<span style="display: inline-flex; align-self: flex-start; align-items: center; gap: 6px; font-size: 12px; color: #2B6B44; background: #EEF6F0; padding: 5px 10px; border-radius: 999px"><span style="width: 6px; height: 6px; border-radius: 50%; background: #2F8A55"></span>Lansert</span>
+<h3 style="margin: 0; font-weight: 600; font-size: 44px; letter-spacing: -0.05em; line-height: 1">Brumio</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #55555E; max-width: 400px">Billettsystem for arrangører. Én lenke til alle arrangementene, QR-billett på e-post og innsjekk med mobilen. Pengene går rett til arrangøren, og gjesten betaler gebyret.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px">
+<a href="https://brumio.no" style="text-decoration: none; font-size: 14px; font-weight: 500; background: #111114; color: #FFFFFF; padding: 12px 20px; border-radius: 999px">Besøk brumio.no ↗</a>
+</div>
+<div style="display: flex; flex-direction: column; gap: 14px; background: #F6F5F1; border-radius: 24px; padding: 16px; margin-top: 4px; max-width: 440px">
+<div style="display: flex; align-items: center; gap: 14px">
+<span role="img" aria-label="Brumio-logo" style="width: 52px; height: 52px; flex-shrink: 0; border-radius: 14px; background: #FFFFFF; border: 1px solid #E7E4DC; box-sizing: border-box; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="34" height="34" viewBox="0 0 64 64"><path fill-rule="evenodd" fill="#FF5A2E" transform="translate(5.750 2.000) scale(0.93750)" d="M5 0H11A5 5 0 0 1 16 5V22H42A14 14 0 0 1 56 36A7 7 0 0 0 56 50A14 14 0 0 1 42 64H14A14 14 0 0 1 0 50V5A5 5 0 0 1 5 0ZM24 33H34A5 5 0 0 1 39 38V48A5 5 0 0 1 34 53H24A5 5 0 0 1 19 48V38A5 5 0 0 1 24 33Z"/></svg></span>
+<div style="min-width: 0"><div style="font-weight: 600; font-size: 15px; letter-spacing: -0.01em">brumio</div><div style="font-size: 13px; color: #4F4F56">Arrangør-appen · iPhone og Android</div></div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<a href="[APP STORE-LENKE]" aria-label="Last ned brumio i App Store" style="text-decoration: none; display: inline-flex; align-items: center; gap: 10px; background: #111114; color: #FFFFFF; padding: 9px 16px 9px 12px; border-radius: 12px; min-height: 44px; box-sizing: border-box"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="3"></rect><path d="M12 7.5v6M9.5 11l2.5 2.5 2.5-2.5"></path></svg><span style="font-size: 15px; font-weight: 600; letter-spacing: -0.01em">App Store</span></a>
+<a href="[GOOGLE PLAY-LENKE]" aria-label="Last ned brumio på Google Play" style="text-decoration: none; display: inline-flex; align-items: center; gap: 10px; background: #111114; color: #FFFFFF; padding: 9px 16px 9px 12px; border-radius: 12px; min-height: 44px; box-sizing: border-box"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5v17l13-8.5z"></path></svg><span style="font-size: 15px; font-weight: 600; letter-spacing: -0.01em">Google Play</span></a>
+</div>
+</div>
+</div>
+</div>
+<div style="flex: 1.4 1 480px; background: #F7DCCB; border-radius: 28px; margin: 10px; padding: 48px 32px; display: flex; align-items: center; justify-content: center; gap: 20px; box-sizing: border-box; min-height: 460px">
+<div style="flex: 1 1 auto; max-width: 400px; background: #FFFFFF; border: 1px solid #E7E6E2; border-radius: 14px; box-shadow: 0 20px 50px rgba(17, 17, 20, 0.08); overflow: hidden">
+<div style="padding: 10px 14px; border-bottom: 1px solid #EDECE8; font-family: 'Geist Mono', monospace; font-size: 11px; color: #6B6B73">brumio.no/ulven</div>
+<div style="padding: 16px; display: flex; flex-direction: column; gap: 14px">
+<div><div style="font-size: 12px; color: #6B6B73">Lørdag 12. desember</div><div style="font-weight: 600; font-size: 18px; letter-spacing: -0.02em">Julekonsert</div></div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: #EDECE8; border: 1px solid #EDECE8; border-radius: 10px; overflow: hidden">
+<div style="background: #FFFFFF; padding: 10px 12px"><div style="font-size: 11px; color: #6B6B73">Solgt</div><div style="font-weight: 600; font-size: 17px">184</div></div>
+<div style="background: #FFFFFF; padding: 10px 12px"><div style="font-size: 11px; color: #6B6B73">Til dere</div><div style="font-weight: 600; font-size: 17px">45 600</div></div>
+<div style="background: #FFFFFF; padding: 10px 12px"><div style="font-size: 11px; color: #6B6B73">Inne</div><div style="font-weight: 600; font-size: 17px">142</div></div>
+</div>
+<svg aria-hidden="true" width="100%" height="80" viewBox="0 0 300 104" preserveAspectRatio="none" style="display: block"><rect x="0" y="78" width="14" height="22" rx="3" fill="#E3E2DD"></rect><rect x="22" y="70" width="14" height="30" rx="3" fill="#E3E2DD"></rect><rect x="44" y="82" width="14" height="18" rx="3" fill="#E3E2DD"></rect><rect x="66" y="59" width="14" height="41" rx="3" fill="#E3E2DD"></rect><rect x="88" y="65" width="14" height="35" rx="3" fill="#E3E2DD"></rect><rect x="110" y="72" width="14" height="28" rx="3" fill="#E3E2DD"></rect><rect x="132" y="48" width="14" height="52" rx="3" fill="#E3E2DD"></rect><rect x="154" y="53" width="14" height="47" rx="3" fill="#E3E2DD"></rect><rect x="176" y="61" width="14" height="39" rx="3" fill="#E3E2DD"></rect><rect x="198" y="39" width="14" height="61" rx="3" fill="#E3E2DD"></rect><rect x="220" y="42" width="14" height="58" rx="3" fill="#E3E2DD"></rect><rect x="242" y="28" width="14" height="72" rx="3" fill="#E3E2DD"></rect><rect x="264" y="34" width="14" height="66" rx="3" fill="#E3E2DD"></rect><rect x="286" y="12" width="14" height="88" rx="3" fill="#D9472B"></rect></svg>
+</div>
+</div>
+<div class="hide-sm" style="width: 150px; flex-shrink: 0; background: #111114; border-radius: 26px; padding: 6px; box-shadow: 0 20px 50px rgba(17, 17, 20, 0.2)">
+<div style="background: #FFFFFF; border-radius: 21px; height: 290px; display: flex; flex-direction: column; overflow: hidden">
+<div style="padding: 22px 12px 8px; font-size: 10px; color: #6B6B73">Innsjekk · Dør 1</div>
+<div style="margin: 0 8px; flex: 1; border-radius: 14px; background: #EEF6F0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px">
+<span style="width: 38px; height: 38px; border-radius: 50%; background: #2F8A55; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3 3 7-7"></path></svg></span>
+<span style="font-weight: 600; font-size: 13px; color: #1F5134">Sluppet inn</span>
+</div>
+<div style="padding: 10px 12px 14px; font-size: 10px; display: flex; justify-content: space-between"><span style="color: #6B6B73">Inne</span><span style="font-weight: 600">142 / 200</span></div>
+</div>
+</div>
+</div>
+</article>
+<!-- 02 MemberKey (stort, speilvendt) -->
+<article style="background: #FFFFFF; border-radius: 36px; overflow: hidden; display: flex; flex-wrap: wrap-reverse">
+<div style="flex: 1.4 1 480px; background: #CFE6D8; border-radius: 28px; margin: 10px; padding: 48px 32px; display: flex; align-items: center; justify-content: center; gap: 20px; box-sizing: border-box; min-height: 460px">
+<div style="width: 200px; flex-shrink: 0; background: #111114; border-radius: 34px; padding: 7px; box-shadow: 0 20px 50px rgba(17, 17, 20, 0.2)">
+<div style="background: #FFFFFF; border-radius: 28px; height: 390px; display: flex; flex-direction: column; overflow: hidden">
+<div style="padding: 28px 16px 10px; display: flex; justify-content: space-between; align-items: center"><span style="font-weight: 600; font-size: 14px; letter-spacing: -0.02em">MemberKey</span><span style="width: 24px; height: 24px; border-radius: 50%; background: #ECEAE4"></span></div>
+<div style="margin: 0 12px; border: 1px solid #EDECE8; border-radius: 14px; padding: 12px; display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 10px; color: #6B6B73">Ditt medlemskap</span>
+<span style="font-weight: 600; font-size: 15px">Månedskort</span>
+<span style="display: inline-flex; align-self: flex-start; align-items: center; gap: 5px; font-size: 10px; color: #2B6B44; background: #EEF6F0; padding: 3px 8px; border-radius: 999px; margin-top: 4px"><span style="width: 5px; height: 5px; border-radius: 50%; background: #2F8A55"></span>Aktiv · betalt med Vipps</span>
+</div>
+<div style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px">
+<span style="width: 96px; height: 96px; border-radius: 50%; background: #111114; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 0 10px #F1F0EC"><svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 7.5-2"></path></svg></span>
+<span style="font-weight: 600; font-size: 13px">Trykk for å åpne døra</span>
+<span style="font-size: 10px; color: #6B6B73">Du står ved inngangen</span>
+</div>
+</div>
+</div>
+<div class="hide-sm" style="flex: 0 1 240px; background: #FFFFFF; border: 1px solid #E7E6E2; border-radius: 14px; box-shadow: 0 20px 50px rgba(17, 17, 20, 0.08); padding: 6px 14px; font-size: 12px">
+<div style="display: flex; justify-content: space-between; padding: 10px 0; color: #6B6B73; border-bottom: 1px solid #EDECE8"><span>Pakker</span><span>Betaling</span></div>
+<div style="display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid #F3F2EE"><span>Dagskort</span><span>Vipps</span></div>
+<div style="display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid #F3F2EE"><span>Månedskort</span><span>Vipps</span></div>
+<div style="display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid #F3F2EE"><span>Klippekort</span><span>Vipps</span></div>
+<div style="display: flex; justify-content: space-between; padding: 10px 0"><span>Årskort</span><span>Vipps</span></div>
+</div>
+</div>
+<div style="flex: 1 1 380px; padding: 40px; display: flex; flex-direction: column; gap: 20px; box-sizing: border-box">
+<div style="display: flex; justify-content: space-between; font-family: 'Geist Mono', monospace; font-size: 12px; color: #6B6B73"><span>02</span><span>MEDLEMSKAP OG ADGANG · 2026</span></div>
+<div style="display: flex; flex-direction: column; gap: 12px; margin-top: auto">
+<span style="display: inline-flex; align-self: flex-start; align-items: center; gap: 6px; font-size: 12px; color: #2B6B44; background: #EEF6F0; padding: 5px 10px; border-radius: 999px"><span style="width: 6px; height: 6px; border-radius: 50%; background: #2F8A55"></span>Lansert</span>
+<h3 style="margin: 0; font-weight: 600; font-size: 44px; letter-spacing: -0.05em; line-height: 1">MemberKey</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #55555E; max-width: 400px">Medlemskap og døradgang for små, selvdrevne steder – makerspaces, studioer, verksteder og treningslokaler. Medlemmene betaler med Vipps, og betalt medlemskap åpner døra – fra nettleseren eller appen for iPhone og Android.</p>
+<div style="display: flex; gap: 1px; background: #EDECE8; border: 1px solid #EDECE8; border-radius: 12px; overflow: hidden; margin-top: 4px">
+<div style="flex: 1; background: #FFFFFF; padding: 12px 14px"><div style="font-weight: 600; font-size: 22px; letter-spacing: -0.03em">100+</div><div style="font-size: 13px; color: #6B6B73">brukere</div></div>
+<div style="flex: 1; background: #FFFFFF; padding: 12px 14px"><div style="font-weight: 600; font-size: 22px; letter-spacing: -0.03em">Flere</div><div style="font-size: 13px; color: #6B6B73">kunder i drift</div></div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px">
+<a href="https://memberkey.no" style="text-decoration: none; font-size: 14px; font-weight: 500; background: #111114; color: #FFFFFF; padding: 12px 20px; border-radius: 999px">Besøk memberkey.no ↗</a>
+</div>
+<div style="display: flex; flex-direction: column; gap: 14px; background: #F6F5F1; border-radius: 24px; padding: 16px; margin-top: 4px; max-width: 440px">
+<div style="display: flex; align-items: center; gap: 14px">
+<svg role="img" aria-label="MemberKey-logo" width="52" height="52" viewBox="0 0 64 64" fill="none" style="flex-shrink: 0; display: block"><rect width="64" height="64" rx="15" fill="#4F46E5"/><circle cx="32" cy="25" r="9.5" fill="#FFFFFF"/><path d="M26.5 30 H37.5 L42.2 46.6 A2.4 2.4 0 0 1 39.9 49.6 H24.1 A2.4 2.4 0 0 1 21.8 46.6 Z" fill="#FFFFFF"/></svg>
+<div style="min-width: 0"><div style="font-weight: 600; font-size: 15px; letter-spacing: -0.01em">MemberKey</div><div style="font-size: 13px; color: #4F4F56">Medlemsappen · iPhone og Android</div></div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<a href="[MEMBERKEY APP STORE-LENKE]" aria-label="Last ned MemberKey i App Store" style="text-decoration: none; display: inline-flex; align-items: center; gap: 10px; background: #111114; color: #FFFFFF; padding: 9px 16px 9px 12px; border-radius: 12px; min-height: 44px; box-sizing: border-box"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="3"></rect><path d="M12 7.5v6M9.5 11l2.5 2.5 2.5-2.5"></path></svg><span style="font-size: 15px; font-weight: 600; letter-spacing: -0.01em">App Store</span></a>
+<a href="[MEMBERKEY GOOGLE PLAY-LENKE]" aria-label="Last ned MemberKey på Google Play" style="text-decoration: none; display: inline-flex; align-items: center; gap: 10px; background: #111114; color: #FFFFFF; padding: 9px 16px 9px 12px; border-radius: 12px; min-height: 44px; box-sizing: border-box"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5v17l13-8.5z"></path></svg><span style="font-size: 15px; font-weight: 600; letter-spacing: -0.01em">Google Play</span></a>
+</div>
+</div>
+</div>
+</div>
+</article>
+</section>
+<!-- OM OSS -->
+<section id="om" style="border-top: 1px solid #EDECE8; background: #FFFFFF">
+<div style="max-width: 1240px; margin: 0 auto; padding: 112px 24px; display: flex; flex-direction: column; gap: 64px">
+<div style="display: flex; flex-wrap: wrap; gap: 48px; justify-content: space-between">
+<h2 style="margin: 0; flex: 1 1 360px; font-weight: 500; font-size: clamp(30px, 3.8vw, 48px); line-height: 1.06; letter-spacing: -0.045em; max-width: 520px">Bygget i Brumunddal, for hele landet.</h2>
+<p style="margin: 0; flex: 1 1 380px; font-size: 18px; line-height: 1.65; color: #55555E; max-width: 560px">Vi står selv i utelivet, og bygger verktøyene vi trenger. Ett for ett, testet i ekte drift, og samlet i én pakke for dem som driver uteliv og arrangementer.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 32px">
+<div style="border-top: 1px solid #111114; padding-top: 20px; display: flex; flex-direction: column; gap: 8px"><span style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #6B6B73">A</span><h3 style="margin: 0; font-weight: 600; font-size: 18px; letter-spacing: -0.02em">Testet i egen drift</h3><p style="margin: 0; font-size: 15px; line-height: 1.6; color: #55555E">Det vi lager, brukes først hos Ulven Sjenkeri før det når andre.</p></div>
+<div style="border-top: 1px solid #E7E6E2; padding-top: 20px; display: flex; flex-direction: column; gap: 8px"><span style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #6B6B73">B</span><h3 style="margin: 0; font-weight: 600; font-size: 18px; letter-spacing: -0.02em">Lokale relasjoner</h3><p style="margin: 0; font-size: 15px; line-height: 1.6; color: #55555E">Vi vil bygge langvarige samarbeid, og starter der vi bor.</p></div>
+<div style="border-top: 1px solid #E7E6E2; padding-top: 20px; display: flex; flex-direction: column; gap: 8px"><span style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #6B6B73">C</span><h3 style="margin: 0; font-weight: 600; font-size: 18px; letter-spacing: -0.02em">Arbeid for flere</h3><p style="margin: 0; font-size: 15px; line-height: 1.6; color: #55555E">Målet er å skape arbeidsplasser for folk som ofte faller utenfor arbeidslivet.</p></div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 16px">
+<div style="flex: 1 1 260px; display: flex; align-items: center; gap: 14px; border: 1px solid #E7E6E2; border-radius: 14px; padding: 16px"><span style="width: 48px; height: 48px; border-radius: 50%; background: #ECEAE4; display: flex; align-items: center; justify-content: center; font-weight: 600">JL</span><div><div style="font-weight: 500">Jørgen Linkas</div><div style="font-size: 14px; color: #55555E">Gründer</div></div></div>
+<div style="flex: 1 1 260px; display: flex; align-items: center; gap: 14px; border: 1px solid #E7E6E2; border-radius: 14px; padding: 16px"><span style="width: 48px; height: 48px; border-radius: 50%; background: #ECEAE4; display: flex; align-items: center; justify-content: center; font-weight: 600">ES</span><div><div style="font-weight: 500">Eirik Sletten</div><div style="font-size: 14px; color: #55555E">Medgründer</div></div></div>
+<div class="hide-sm" style="flex: 1 1 260px"></div>
+</div>
+</div>
+</section>
+<!-- KONTAKT -->
+<section id="kontakt" style="padding: 0 12px 12px">
+<div style="background: #111114; color: #F6F5F1; border-radius: 36px">
+<div style="max-width: 1240px; margin: 0 auto; padding: 112px 24px 48px; display: flex; flex-direction: column; gap: 28px">
+<span style="font-family: 'Geist Mono', monospace; font-size: 12px; color: #A9A9B0; letter-spacing: 0.04em">KONTAKT</span>
+<h2 style="margin: 0; font-weight: 600; font-size: clamp(36px, 5.4vw, 72px); line-height: 1.02; letter-spacing: -0.045em; max-width: 960px">Driver du et sted som trenger bedre verktøy?</h2>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px"><a href="mailto:hei@brumiolabs.no" style="text-decoration: none; font-size: 16px; font-weight: 500; background: #CFE6D8; color: #111114; padding: 15px 26px; border-radius: 999px">Si hei – hei@brumiolabs.no</a><span style="font-size: 16px; color: #A9A9B0">Nygata 12A, Brumunddal</span></div>
+<div style="margin-top: 72px; padding-top: 28px; border-top: 1px solid rgba(255,255,255,0.12); display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; font-size: 14px; color: #A9A9B0">
+<span>© 2026 Brumio AS · Org.nr. 938 255 091</span>
+<div style="display: flex; gap: 20px"><a href="https://brumio.no" style="text-decoration: none; color: #D6D6DA">brumio.no</a><a href="https://memberkey.no" style="text-decoration: none; color: #D6D6DA">memberkey.no</a><a href="#om" style="text-decoration: none; color: #D6D6DA">Om oss</a></div>
+</div>
+</div>
+</div>
+</section>
+</div>
+</body>
+</html>
